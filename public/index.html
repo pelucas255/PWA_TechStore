@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b3d">
+    <meta name="description" content="TechStore: tecnología, accesorios y equipos para tu día a día.">
+    <title>TechStore | Tecnología para tu mundo</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/images/icon-192.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <div class="top-strip">
+        <span>TECNOLOGÍA QUE TE MUEVE</span>
+        <span class="top-strip-right"><span class="status-dot"></span> Compra segura · PayPal Sandbox</span>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" onclick="event.preventDefault(); if(sessionStorage.getItem('token')) mostrarSeccion('inicio');" aria-label="TechStore inicio">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" role="img"><path d="M8 11.5 20 5l12 6.5v17L20 35 8 28.5z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m13 15 7-4 7 4v10l-7 4-7-4z" fill="currentColor" opacity=".22"/><path d="M15 20h10M20 15v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="brand-copy"><strong>TechStore</strong><small>TECHNOLOGY & ACCESSORIES</small></span>
+            </a>
+            <nav id="menu" class="main-nav" hidden aria-label="Navegación principal">
+                <button class="nav-button" onclick="mostrarSeccion('inicio')">Inicio</button>
+                <button class="nav-button" onclick="mostrarSeccion('productos')">Productos</button>
+                <button class="nav-button" onclick="mostrarSeccion('acerca')">Nosotros</button>
+                <button class="nav-button nav-logout" onclick="cerrarSesion()">Cerrar sesión <span aria-hidden="true">↗</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-shell">
+        <!-- REGISTRO -->
+        <section id="registro" class="auth-layout">
+            <div class="auth-aside">
+                <span class="eyebrow">BIENVENIDO A TECHSTORE</span>
+                <h1>La tecnología que buscas, <em>está aquí.</em></h1>
+                <p>Descubre equipos y accesorios seleccionados para acompañar tus ideas, tu trabajo y tu entretenimiento.</p>
+                <div class="auth-benefits">
+                    <span>✓ Catálogo tecnológico</span>
+                    <span>✓ Pagos de prueba con PayPal</span>
+                    <span>✓ Experiencia desde cualquier dispositivo</span>
+                </div>
+                <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            </div>
+            <div class="auth-card">
+                <div class="auth-icon">✦</div>
+                <span class="eyebrow">ÚNETE A LA COMUNIDAD</span>
+                <h2>Crear cuenta</h2>
+                <p class="muted">Regístrate para comenzar a explorar TechStore.</p>
+                <form id="formRegistro">
+                    <label for="regNombre">Nombre completo</label>
+                    <input type="text" id="regNombre" placeholder="Tu nombre" autocomplete="name" required>
+                    <label for="regCorreo">Correo electrónico</label>
+                    <input type="email" id="regCorreo" placeholder="nombre@correo.com" autocomplete="email" required>
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
+                    <button class="btn btn-primary btn-full" type="submit">Crear mi cuenta <span>→</span></button>
+                </form>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="event.preventDefault(); mostrarAcceso();">Iniciar sesión</a></p>
+            </div>
+        </section>
+
+        <!-- LOGIN -->
+        <section id="login" class="auth-layout" hidden>
+            <div class="auth-aside">
+                <span class="eyebrow">QUÉ BUENO TENERTE DE VUELTA</span>
+                <h1>Tu mundo digital, <em>a un clic.</em></h1>
+                <p>Inicia sesión para descubrir productos, consultar información y continuar tu experiencia en TechStore.</p>
+                <div class="auth-benefits">
+                    <span>✓ Acceso a tu catálogo</span>
+                    <span>✓ Selección sencilla de productos</span>
+                    <span>✓ Aplicación instalable PWA</span>
+                </div>
+                <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            </div>
+            <div class="auth-card">
+                <div class="auth-icon">↗</div>
+                <span class="eyebrow">ACCESO A TU CUENTA</span>
+                <h2>Iniciar sesión</h2>
+                <p class="muted">Ingresa tus datos para continuar.</p>
+                <form id="formLogin">
+                    <label for="loginCorreo">Correo electrónico</label>
+                    <input type="email" id="loginCorreo" placeholder="nombre@correo.com" autocomplete="email" required>
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="Tu contraseña" autocomplete="current-password" required>
+                    <button class="btn btn-primary btn-full" type="submit">Entrar a TechStore <span>→</span></button>
+                </form>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="event.preventDefault(); mostrarRegistro();">Regístrate</a></p>
+            </div>
+        </section>
+
+        <!-- INICIO -->
+        <section id="inicio" hidden>
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow eyebrow-light">DESCUBRE · CONECTA · INNOVA</span>
+                    <h1>Tu próxima gran idea<br>necesita <em>buena tecnología.</em></h1>
+                    <p>Encuentra accesorios y equipos que se adaptan a tu ritmo. Explora nuestro catálogo y elige tu próximo favorito.</p>
+                    <button class="btn btn-light" onclick="mostrarSeccion('productos')">Explorar productos <span>→</span></button>
+                    <div class="hero-note"><span class="status-dot"></span> Experiencia digital disponible como PWA</div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-circle"></div>
+                    <div class="device device-laptop"><div class="device-screen"><span>TECH</span><b>STORE</b><i></i></div><div class="device-base"></div></div>
+                    <div class="device device-phone"><div class="phone-screen"><span>✦</span><b>TechStore</b><i></i><i></i><i></i></div></div>
+                    <div class="floating-chip chip-one">PERFORMANCE</div>
+                    <div class="floating-chip chip-two">SMART LIFE</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><span class="eyebrow">EXPLORA TECHSTORE</span><h2>Todo para tu mundo digital</h2></div>
+                <p>Una tienda pensada para conectar tus ideas con la tecnología.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card"><span class="feature-icon">⌘</span><h3>Productos seleccionados</h3><p>Accesorios y equipos para estudiar, trabajar y disfrutar.</p></article>
+                <article class="feature-card"><span class="feature-icon">◇</span><h3>Compra sencilla</h3><p>Selecciona tu producto y continúa con el pago de prueba.</p></article>
+                <article class="feature-card"><span class="feature-icon">◎</span><h3>Siempre disponible</h3><p>Instala TechStore y consulta su contenido incluso sin conexión.</p></article>
+            </div>
+
+            <div class="weather-section">
+                <div class="section-heading compact-heading"><div><span class="eyebrow">INFORMACIÓN LOCAL</span><h2>El clima de tu ubicación</h2></div><span class="weather-label">OPENWEATHER</span></div>
+                <div class="weather"><div id="weatherInfo">Esperando ubicación...</div><div id="forecastInfo"></div></div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section id="productos" hidden>
+            <div class="page-heading">
+                <span class="eyebrow">CATÁLOGO TECHSTORE</span>
+                <h1>Encuentra tu próximo <em>favorito.</em></h1>
+                <p>Explora nuestra selección de tecnología y accesorios.</p>
+            </div>
+            <div class="catalog-toolbar"><span><b>Productos disponibles</b><small>Precios expresados en pesos mexicanos</small></span><span class="catalog-tag">✦ Selección TechStore</span></div>
+            <div id="productList" class="products"></div>
+            <div class="payment-card">
+                <div class="payment-copy"><span class="eyebrow">PAGO DE PRUEBA</span><h2>¿Listo para continuar?</h2><p>Selecciona un producto y utiliza PayPal Sandbox para simular tu compra sin dinero real.</p></div>
+                <div class="payment-actions"><div id="paypal-button-container"></div><p id="paymentMessage" role="status" aria-live="polite"></p></div>
+            </div>
+        </section>
+
+        <!-- ACERCA -->
+        <section id="acerca" hidden>
+            <div class="page-heading">
+                <span class="eyebrow">CONOCE TECHSTORE</span>
+                <h1>Tecnología con propósito.</h1>
+                <p>Una propuesta enfocada en acercar soluciones tecnológicas a nuestros clientes.</p>
+            </div>
+            <div class="about-grid">
+                <article class="about-card about-highlight"><span class="feature-icon">✦</span><span class="eyebrow eyebrow-light">NUESTRA ESENCIA</span><h2>Innovación para tu día a día.</h2><p>Ofrecer productos tecnológicos de calidad y accesibles, proporcionando soluciones innovadoras para nuestros clientes.</p></article>
+                <article class="about-card"><span class="eyebrow">NUESTRA VISIÓN</span><h2>Crecer conectando personas e ideas.</h2><p>Ser una tienda reconocida por su innovación, calidad y excelente servicio al cliente.</p></article>
+            </div>
+            <div class="contact-card">
+                <div><span class="eyebrow">ESTAMOS PARA AYUDARTE</span><h2>Información de contacto</h2><p><b>Teléfono</b><br>656 123 4567</p><p><b>Correo</b><br><a href="mailto:contacto@techstore.com">contacto@techstore.com</a></p></div>
+                <div><span class="eyebrow">ENCUÉNTRANOS</span><h2>Ubicación de referencia</h2><p>Mapa demostrativo de TechStore en Ciudad Juárez.</p></div>
+            </div>
+            <div id="map" aria-label="Mapa de ubicación de referencia de TechStore"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner"><div class="footer-brand"><strong>TechStore</strong><span>Tu mundo, mejor conectado.</span></div><div class="footer-meta"><p>© 2026 TechStore · Todos los derechos reservados</p><p id="connectionStatus"><span class="status-dot"></span> Conectado a Internet</p></div></div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/weather.js"></script>
+    <script src="/js/products.js"></script>
+    <script src="/js/paypal.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
